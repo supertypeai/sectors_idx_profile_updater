@@ -648,5 +648,6 @@ if __name__ == "__main__":
     logging.info(f"{datetime.datetime.now().strftime('%Y-%m-%d')} the shareholders data has been scrapped. Execution time: {time.strftime('%H:%M:%S', time.gmtime(end-start))}")
 
   except Exception as e:
-    print(f"[ERROR] Invalid inputted argument : {e}")
+    print(f"[ERROR] batch failed: {e}")
+    raise
 

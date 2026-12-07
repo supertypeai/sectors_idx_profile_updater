@@ -4524,3 +4524,65 @@
 2026-12-05 00:31:22,029 - INFO: Program started
 2026-12-05 00:31:24,391 - INFO: Starting idx_profile_updater with new symbols and deactivated symbols
 2026-12-05 00:31:27,503 - INFO: idx_profile_updater finished
+2026-12-07 05:50:32,292 - INFO: The shareholders data additional scraper program started
+2026-12-07 05:51:26,026 - INFO: Fixing 1 row(s) with missing share percentage for ADMR
+2026-12-07 06:04:30,343 - INFO: Fixing 1 row(s) with missing share percentage for BBSS
+2026-12-07 06:05:45,429 - INFO: Fixing 5 row(s) with missing share percentage for BRPT
+2026-12-07 06:07:36,652 - INFO: Total symbols with share_amount fixed: 0
+2026-12-07 06:07:36,652 - INFO: Total symbols with share_percentage fixed: 3
+2026-12-07 06:07:38,506 - INFO: 2026-12-07 the additional shareholders data has been scrapped.
+2026-12-07 06:07:39,893 - INFO: The shareholders data scraper program started
+2026-12-07 06:07:39,893 - INFO: Scraping batch 1 from index 0 to index 236
+2026-12-07 06:07:39,893 - INFO: Symbols to be processed for batch 1 (total 236) ['AADI', 'AALI', 'ABBA', 'ABDA', 'ABMM', 'ACES', 'ACRO', 'ACST', 'ADCP', 'ADES', 'ADHI', 'ADMF', 'ADMG', 'ADMR', 'ADRO', 'AEGS', 'AGAR', 'AGII', 'AGRO', 'AGRS', 'AHAP', 'AIMS', 'AISA', 'AKKU', 'AKPI', 'AKRA', 'AKSI', 'ALDO', 'ALII', 'ALKA', 'ALMI', 'ALTO', 'AMAG', 'AMAN', 'AMAR', 'AMFG', 'AMIN', 'AMMN', 'AMMS', 'AMOR', 'AMRT', 'ANDI', 'ANJT', 'ANTM', 'APEX', 'APIC', 'APII', 'APLI', 'APLN', 'ARCI', 'AREA', 'ARGO', 'ARII', 'ARKA', 'ARKO', 'ARMY', 'ARNA', 'ARTA', 'ARTI', 'ARTO', 'ASBI', 'ASDM', 'ASGR', 'ASHA', 'ASII', 'ASJT', 'ASLC', 'ASLI', 'ASMI', 'ASPI', 'ASPR', 'ASRI', 'ASRM', 'ASSA', 'ATAP', 'ATIC', 'ATLA', 'AUTO', 'AVIA', 'AWAN', 'AXIO', 'AYAM', 'AYLS', 'BABP', 'BABY', 'BACA', 'BACH', 'BAIK', 'BAJA', 'BALI', 'BANK', 'BAPA', 'BAPI', 'BATA', 'BATR', 'BAUT', 'BAYU', 'BBCA', 'BBHI', 'BBKP', 'BBLD', 'BBMD', 'BBNI', 'BBRI', 'BBRM', 'BBSI', 'BBSS', 'BBTN', 'BBYB', 'BCAP', 'BCIC', 'BCIP', 'BDKR', 'BDMN', 'BEBS', 'BEEF', 'BEER', 'BEKS', 'BELI', 'BELL', 'BESS', 'BEST', 'BFIN', 'BGTG', 'BHAT', 'BHIT', 'BIKA', 'BIKE', 'BIMA', 'BINA', 'BINO', 'BIPI', 'BIPP', 'BIRD', 'BISI', 'BJBR', 'BJTM', 'BKDP', 'BKSL', 'BKSW', 'BLES', 'BLOG', 'BLTA', 'BLTZ', 'BLUE', 'BMAS', 'BMBL', 'BMHS', 'BMRI', 'BMSR', 'BMTR', 'BNBA', 'BNBR', 'BNGA', 'BNII', 'BNLI', 'BOAT', 'BOBA', 'BOGA', 'BOLA', 'BOLT', 'BOSS', 'BPFI', 'BPII', 'BPTR', 'BRAM', 'BREN', 'BRIS', 'BRMS', 'BRNA', 'BRPT', 'BRRC', 'BSBK', 'BSDE', 'BSIM', 'BSML', 'BSSR', 'BSWD', 'BTEK', 'BTEL', 'BTON', 'BTPN', 'BTPS', 'BUAH', 'BUDI', 'BUKA', 'BUKK', 'BULL', 'BUMI', 'BUVA', 'BVIC', 'BWPT', 'BYAN', 'CAKK', 'CAMP', 'CANI', 'CARE', 'CARS', 'CASA', 'CASH', 'CASS', 'CBDK', 'CBMF', 'CBPE', 'CBRE', 'CBUT', 'CCSI', 'CDIA', 'CEKA', 'CENT', 'CFIN', 'CGAS', 'CHEK', 'CHEM', 'CHIP', 'CINT', 'CITA', 'CITY', 'CLAY', 'CLEO', 'CLPI', 'CMNP', 'CMNT', 'CMPP', 'CMRY', 'CNKO', 'CNMA', 'COAL', 'COCO', 'COIN', 'CPIN', 'CPRI', 'CPRO', 'CRAB', 'CRSN', 'CSAP']
+2026-12-07 06:18:53,894 - INFO: Fixing 3 row(s) with missing share percentage for ABDA
+2026-12-07 06:21:02,944 - INFO: Fixing 3 row(s) with missing share percentage for ACES
+2026-12-07 06:25:36,936 - INFO: Fixing 3 row(s) with missing share percentage for ADHI
+2026-12-07 06:32:59,588 - INFO: Fixing 1 row(s) with missing share percentage for ADMR
+2026-12-07 06:33:57,768 - INFO: Fixing 1 row(s) with missing share percentage for ADRO
+2026-12-07 06:39:14,910 - INFO: Fixing 1 row(s) with missing share percentage for AGRO
+2026-12-07 06:39:47,970 - INFO: Fixing 1 row(s) with missing share percentage for AGRS
+2026-12-07 06:47:45,419 - INFO: Fixing 2 row(s) with missing share percentage for ALII
+2026-12-07 07:02:47,511 - INFO: Fixing 3 row(s) with missing share percentage for ANTM
+2026-12-07 07:30:53,511 - INFO: Fixing 1 row(s) with missing share percentage for ASII
+2026-12-07 07:36:30,882 - INFO: Fixing 1 row(s) with missing share percentage for ASPI
+2026-12-07 07:42:03,990 - INFO: Fixing 1 row(s) with missing share percentage for AUTO
+2026-12-07 07:42:27,195 - INFO: Fixing 3 row(s) with missing share percentage for AVIA
+2026-12-07 07:50:00,414 - INFO: Fixing 2 row(s) with missing share percentage for BACA
+2026-12-07 07:53:37,049 - INFO: Fixing 1 row(s) with missing share percentage for BANK
+2026-12-07 08:00:13,848 - INFO: Fixing 2 row(s) with missing share percentage for BBCA
+2026-12-07 08:01:12,350 - INFO: Fixing 6 row(s) with missing share percentage for BBKP
+2026-12-07 08:02:58,400 - INFO: Fixing 1 row(s) with missing share percentage for BBNI
+2026-12-07 08:03:33,886 - INFO: Fixing 1 row(s) with missing share percentage for BBRI
+2026-12-07 08:06:34,904 - INFO: Fixing 1 row(s) with missing share percentage for BBSS
+2026-12-07 08:07:11,484 - INFO: Fixing 2 row(s) with missing share percentage for BBTN
+2026-12-07 08:11:03,218 - INFO: Fixing 2 row(s) with missing share percentage for BDMN
+2026-12-07 08:14:56,868 - INFO: Fixing 1 row(s) with missing share percentage for BEBS
+2026-12-07 08:16:47,346 - INFO: Fixing 1 row(s) with missing share percentage for BEEF
+2026-12-07 08:18:57,448 - INFO: Fixing 1 row(s) with missing share percentage for BELI
+2026-12-07 08:28:39,437 - INFO: Fixing 1 row(s) with missing share percentage for BIPI
+2026-12-07 08:32:20,031 - INFO: Fixing 1 row(s) with missing share percentage for BJBR
+2026-12-07 08:36:12,200 - INFO: Fixing 2 row(s) with missing share percentage for BLTA
+2026-12-07 08:38:53,608 - INFO: Fixing 1 row(s) with missing share percentage for BLTZ
+2026-12-07 08:41:56,634 - INFO: Fixing 2 row(s) with missing share percentage for BMTR
+2026-12-07 08:42:19,111 - INFO: Fixing 3 row(s) with missing share percentage for BNBA
+2026-12-07 08:42:47,686 - INFO: Fixing 2 row(s) with missing share percentage for BNBR
+2026-12-07 08:43:17,046 - INFO: Fixing 1 row(s) with missing share percentage for BNGA
+2026-12-07 08:45:13,524 - INFO: Fixing 2 row(s) with missing share percentage for BNLI
+2026-12-07 08:50:36,897 - INFO: Fixing 1 row(s) with missing share percentage for BOSS
+2026-12-07 08:56:39,507 - INFO: Fixing 7 row(s) with missing share percentage for BRIS
+2026-12-07 08:56:59,442 - INFO: Fixing 7 row(s) with missing share percentage for BRMS
+2026-12-07 08:57:55,887 - INFO: Fixing 5 row(s) with missing share percentage for BRPT
+2026-12-07 08:59:15,009 - INFO: Fixing 1 row(s) with missing share percentage for BSDE
+2026-12-07 09:07:30,312 - INFO: Fixing 1 row(s) with missing share percentage for BTPN
+2026-12-07 09:08:34,081 - INFO: Fixing 2 row(s) with missing share percentage for BTPS
+2026-12-07 09:13:53,293 - INFO: Fixing 1 row(s) with missing share percentage for BWPT
+2026-12-07 09:14:29,695 - INFO: Fixing 1 row(s) with missing share percentage for BYAN
+2026-12-07 09:15:25,293 - INFO: Fixing 2 row(s) with missing share percentage for CAMP
+2026-12-07 09:17:12,940 - INFO: Fixing 1 row(s) with missing share percentage for CANI
+2026-12-07 09:37:30,125 - INFO: Fixing 1 row(s) with missing share percentage for CFIN
+2026-12-07 09:53:24,672 - INFO: Fixing 2 row(s) with missing share percentage for CMRY
+2026-12-07 09:57:15,409 - INFO: Fixing 1 row(s) with missing share percentage for CNKO
+2026-12-07 10:12:35,226 - INFO: Fixing 3 row(s) with missing share percentage for CPRO
+2026-12-07 10:15:55,739 - INFO: Total symbols with share_amount fixed: 0
+2026-12-07 10:15:55,739 - INFO: Total symbols with share_percentage fixed: 49
+2026-12-07 10:16:47,107 - INFO: 2026-12-07 the shareholders data has been scrapped. Execution time: 04:09:07

@@ -4586,3 +4586,6 @@
 2026-12-07 10:15:55,739 - INFO: Total symbols with share_amount fixed: 0
 2026-12-07 10:15:55,739 - INFO: Total symbols with share_percentage fixed: 49
 2026-12-07 10:16:47,107 - INFO: 2026-12-07 the shareholders data has been scrapped. Execution time: 04:09:07
+2026-12-08 05:56:56,596 - INFO: Program started
+2026-12-08 05:56:59,357 - INFO: Starting idx_profile_updater with new symbols and deactivated symbols
+2026-12-08 05:57:33,297 - INFO: idx_profile_updater finished

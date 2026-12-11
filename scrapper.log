@@ -4589,3 +4589,7 @@
 2026-12-08 05:56:56,596 - INFO: Program started
 2026-12-08 05:56:59,357 - INFO: Starting idx_profile_updater with new symbols and deactivated symbols
 2026-12-08 05:57:33,297 - INFO: idx_profile_updater finished
+2026-12-11 08:48:34,076 - INFO: Program started
+2026-12-11 08:48:36,131 - INFO: Starting idx_profile_updater with new symbols and deactivated symbols
+2026-12-11 08:48:46,375 - INFO: Upserting ['BUAT.JK'] rows to idx_company_profile table.
+2026-12-11 08:48:47,088 - INFO: idx_profile_updater finished

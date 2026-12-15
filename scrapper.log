@@ -4604,3 +4604,7 @@
 2026-12-14 12:34:40,027 - INFO: Total symbols with share_amount fixed: 0
 2026-12-14 12:34:40,027 - INFO: Total symbols with share_percentage fixed: 1
 2026-12-14 12:35:32,391 - INFO: 2026-12-14 the shareholders data has been scrapped. Execution time: 00:40:02
+2026-12-15 04:31:19,212 - INFO: Program started
+2026-12-15 04:31:21,588 - INFO: Starting idx_profile_updater with new symbols and deactivated symbols
+2026-12-15 04:31:29,190 - INFO: Upserting ['ANDA.JK'] rows to idx_company_profile table.
+2026-12-15 04:31:29,578 - INFO: idx_profile_updater finished

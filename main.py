@@ -400,13 +400,15 @@ class OwnershipCleaner:
             "Saham Treasury": "Treasury Stock",
             "Pengendali Saham": "Controlling Shareholder",
             "Non Pengendali Saham": "Non Controlling Shareholder",
-            "Masyarakat Warkat": "Public (Scrip)",
-            "Masyarakat Non Warkat": "Public (Scripless)",
+            # free-float SQL matches name='Public' only, so every retail bucket folds to it
+            # (scrip/scripless detail stays in `type` via normalise_type).
+            "Masyarakat Warkat": "Public",
+            "Masyarakat Non Warkat": "Public",
             "Masyarakat": "Public",
             "MASYARAKAT": "Public",
             "Publik": "Public",
             "PUBLIK": "Public",
-            "Masyarakat Lainnya": "Other Public",
+            "Masyarakat Lainnya": "Public",
             "Negara Republik Indonesia": "Republic of Indonesia",
             "NEGARA REPUBLIK INDONESIA": "Republic of Indonesia",
             "Kejaksaan Agung": "Attorney General",
@@ -512,10 +514,13 @@ class OwnershipCleaner:
         )
 
         merged_df = (
-            merged_df.groupby(["symbol", "name_lower", "type"])
+            # group by name only: several IDX labels fold to 'Public', and a differing
+            # `type` must not leave two rows with the same shareholder name.
+            merged_df.groupby(["symbol", "name_lower"])
             .agg(
                 {
                     "name": "first",
+                    "type": "first",
                     "share_amount_new": "sum",
                     "share_percentage_new": "sum",
                     "ticker": "first",

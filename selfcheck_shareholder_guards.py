@@ -145,6 +145,35 @@ cleaned = cleaner.process_ownership_col(mixed, "shareholders", _MapsClient())
 assert "BBCA.JK" in set(cleaned["symbol"]), "valid symbol survives the zero-row neighbour"
 assert "GOTO.JK" not in set(cleaned["symbol"]), "zero-row symbol yields no cleaned rows"
 
+# IDX's 'Masyarakat Lainnya' retail label folds to Public so free float still resolves
+lain = pd.DataFrame({
+    "symbol": ["X.JK"],
+    "shareholders": [[{"name": "Masyarakat Lainnya", "type": "More Than 5%",
+                      "share_amount_new": "81700000", "share_percentage_new": "13.44%"}]],
+    "directors": [[{"name": "D", "position": "Director"}]],
+    "commissioners": [[{"name": "C", "position": "Commissioner"}]],
+})
+cl = cleaner.process_ownership_col(lain, "shareholders", _MapsClient())
+assert [r["name"] for r in cl.iloc[0]["shareholders"]] == ["Public"]
+
+# all retail labels fold into ONE Public row even when IDX `Kategori` (type) differs
+dup = pd.DataFrame({
+    "symbol": ["D.JK"],
+    "shareholders": [[
+        {"name": "Masyarakat", "type": "Kurang dari 5%",
+         "share_amount_new": "100", "share_percentage_new": "10%"},
+        {"name": "Masyarakat Lainnya", "type": "Lebih dari 5%",
+         "share_amount_new": "50", "share_percentage_new": "5%"},
+        {"name": "Masyarakat Non Warkat", "type": "Masyarakat Non Warkat",
+         "share_amount_new": "25", "share_percentage_new": "2%"},
+    ]],
+    "directors": [[{"name": "D", "position": "Director"}]],
+    "commissioners": [[{"name": "C", "position": "Commissioner"}]],
+})
+out = cleaner.process_ownership_col(dup, "shareholders", _MapsClient()).iloc[0]["shareholders"]
+assert len(out) == 1 and out[0]["name"] == "Public", out
+assert abs(out[0]["share_amount"] - 175) < 1e-6 and abs(out[0]["share_percentage"] - 0.17) < 1e-9, out
+
 
 # --- stubbed supabase client ----------------------------------------------------
 class _Resp:

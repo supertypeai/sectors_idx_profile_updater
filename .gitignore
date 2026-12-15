@@ -9,4 +9,5 @@ alter.py
 .vscode
 backfill_positions.py
 backfill_shareholders_from_register.py
+fix_public_and_raw_shareholders.py
 backups/

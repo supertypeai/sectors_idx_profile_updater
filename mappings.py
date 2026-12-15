@@ -181,6 +181,34 @@ def normalise_type(raw) -> str:
     return TYPE_ALIASES.get(key, key)
 
 
+def has_shareholder_data(rows) -> bool:
+    """True when any row carries a positive share amount or percentage.
+
+    IDX returns a single `{'Jumlah': 0, 'Persentase': 0}` placeholder row when it has no
+    shareholding breakdown for an issuer - that is "no data", not a real holder.
+    Accepts raw IDX rows (Jumlah/Persentase) and renamed/stored rows (share_amount*).
+    """
+    keys = (
+        "Jumlah",
+        "Persentase",
+        "share_amount",
+        "share_percentage",
+        "share_amount_new",
+        "share_percentage_new",
+    )
+
+    def _num(value):
+        try:
+            return float(str(value).replace(",", "").replace("%", ""))
+        except (TypeError, ValueError):
+            return 0.0
+
+    for row in rows if isinstance(rows, list) else []:
+        if isinstance(row, dict) and any(_num(row.get(k)) > 0 for k in keys):
+            return True
+    return False
+
+
 def clean_name(raw) -> str:
     """Title-case a person name, or PLACEHOLDER when it is blank / only punctuation."""
     if not isinstance(raw, str):

@@ -20,7 +20,7 @@ import re
 from datetime import date
 from fuzzywuzzy import process
 
-from mappings import normalise_position, normalise_type
+from mappings import normalise_position, normalise_type, has_shareholder_data
 from idx_fetch import idx_get
 
 # from imp import reload
@@ -254,6 +254,8 @@ class OwnershipCleaner:
             pd.DataFrame: the processed dataframe
         """
         temp_df = self._convert_json_col_to_df(df, col_name)
+        if temp_df is None or temp_df.empty:
+            return pd.DataFrame(columns=["symbol", "name", "position"])
         temp_df = temp_df.dropna(subset=["name", "position"])
 
         # IDX sometimes returns placeholder rows (e.g. {"name": "-"}). Drop them so
@@ -296,6 +298,12 @@ class OwnershipCleaner:
                 return None
 
         shareholders_df = self._convert_json_col_to_df(df, col_name)
+        if shareholders_df is None or shareholders_df.empty:
+            # no stored/IDX shareholder rows at all (e.g. cold-start symbol with an
+            # all-zero placeholder payload) - _convert_json_col_to_df drops the index name
+            return pd.DataFrame(
+                columns=["symbol", "name", "type", "share_amount", "share_percentage"]
+            )
         shareholders_df = shareholders_df.drop_duplicates()
 
         old_cols = ["share_amount", "share_percentage"]
@@ -343,6 +351,9 @@ class OwnershipCleaner:
                 (symbol_df["share_amount_new"] > 0)
                 & (symbol_df["share_percentage_new"] > 0)
             ]
+            if valid_references.empty:
+                # nothing to derive a share count from; rows get filtered out below
+                continue
             reference_row = valid_references.loc[
                 valid_references["share_percentage_new"].idxmax()
             ]
@@ -642,6 +653,10 @@ class OwnershipCleaner:
         elif col_name == "shareholders":
             temp_df = self._process_shareholder_col_to_df(df, col_name, supabase_client)
 
+        if temp_df is None or temp_df.empty:
+            # nothing cleaned (e.g. every symbol in the batch had an all-zero IDX payload)
+            return pd.DataFrame(columns=["symbol", col_name])
+
         temp_df = temp_df.replace(np.nan, None)
         json_df = (
             temp_df.groupby("symbol")
@@ -698,6 +713,7 @@ class IdxProfileUpdater:
         self.new_data = None
         self.updated_rows = None
         self.modified_symbols = set()
+        self._idx_shareholders_missing = []
         self.ownershipcleaner = OwnershipCleaner()
         self._session = LimiterSession()
         self._requester = ProxyRequester(proxy)
@@ -945,6 +961,14 @@ class IdxProfileUpdater:
             use_selenium = False
             try:
                 profile_dict = self._retrieve_idx_profile(row["symbol"])
+                # IDX serves a single zero-valued placeholder row for some issuers;
+                # never let that overwrite a stored shareholding breakdown.
+                if not has_shareholder_data(profile_dict.get("shareholders")):
+                    logging.info(
+                        f"No usable shareholders from IDX for {row['symbol']}; keeping stored value"
+                    )
+                    profile_dict["shareholders"] = row["shareholders"]
+                    self._idx_shareholders_missing.append(row["symbol"])
                 for key in profile_dict.keys():
                     temp_row[key] = profile_dict[key]
                 print("new data", profile_dict)
@@ -988,18 +1012,17 @@ class IdxProfileUpdater:
         ### Management & Shareholders Cleaning
         def clean_ownership(df, columns):
             profile_df = df.copy()
-            merged_updated_df = pd.DataFrame()
-
-            for col_name in columns:
-                temp_df = self.ownershipcleaner.process_ownership_col(
+            cleaned = [
+                self.ownershipcleaner.process_ownership_col(
                     profile_df, col_name, self.supabase_client
                 )
-                if merged_updated_df.empty:
-                    merged_updated_df = temp_df.copy()
-                else:
-                    merged_updated_df = pd.merge(
-                        merged_updated_df, temp_df, on="symbol", how="outer"
-                    )
+                for col_name in columns
+            ]
+            merged_updated_df = cleaned[0]
+            for temp_df in cleaned[1:]:
+                merged_updated_df = pd.merge(
+                    merged_updated_df, temp_df, on="symbol", how="outer"
+                )
             return merged_updated_df
 
         retrieved_active_company = {}
@@ -1124,7 +1147,16 @@ class IdxProfileUpdater:
             return
 
         self.modified_symbols.update(rows_to_update["symbol"].tolist())
+        self._idx_shareholders_missing = []
         rows_to_update = rows_to_update.apply(update_profile_for_row, axis=1)
+        if self._idx_shareholders_missing and len(
+            self._idx_shareholders_missing
+        ) == len(rows_to_update):
+            # 100% of the batch restoring stored rows smells like an upstream IDX schema change
+            logging.warning(
+                f"IDX returned no usable shareholders for all {len(rows_to_update)} symbols "
+                f"in this batch - possible upstream payload change"
+            )
 
         self._rows_to_update_temp = rows_to_update.copy()
 
@@ -1144,10 +1176,18 @@ class IdxProfileUpdater:
             if c in rows_to_update.columns and c != "subsidiaries"
         ]
 
+        previous_shareholders = company_profile_data.set_index("symbol")[
+            "shareholders"
+        ]
         try:
             cleaned_rows = clean_ownership(rows_to_update, columns_to_clean)
         except Exception as e:
             print(f"Failed to clean ownership columns: {e}")
+            # Never write the raw IDX payload: keep whatever shareholders are stored.
+            for index, symbol in rows_to_update["symbol"].items():
+                rows_to_update.loc[index, "shareholders"] = previous_shareholders.get(
+                    symbol
+                )
             # Map existing json columns to string for the uncleaned CSV if needed
             # but we keep them as-is for the main saving logic
             existing_cols = [c for c in columns_to_clean if c in rows_to_update.columns]
@@ -1163,6 +1203,24 @@ class IdxProfileUpdater:
             rows_to_update.set_index("symbol", inplace=True)
             cleaned_rows_indexed = cleaned_rows.set_index("symbol")
             rows_to_update.update(cleaned_rows_indexed)
+            # A symbol with no usable cleaned rows (its IDX rows were all filtered out)
+            # must not keep the raw uncleaned payload - restore the stored value.
+            kept = []
+            for symbol in rows_to_update.index:
+                cleaned_sh = (
+                    cleaned_rows_indexed.at[symbol, "shareholders"]
+                    if symbol in cleaned_rows_indexed.index
+                    else None
+                )
+                if not has_shareholder_data(cleaned_sh):
+                    rows_to_update.loc[symbol, "shareholders"] = (
+                        previous_shareholders.get(symbol)
+                    )
+                    kept.append(symbol)
+            if kept:
+                logging.info(
+                    f"No cleaned shareholders for {kept}; kept stored values"
+                )
             rows_to_update.reset_index(inplace=True)
 
         # Update company_profile_data safely
@@ -1256,34 +1314,32 @@ class IdxProfileUpdater:
                     if k in int_cols:
                         record[k] = cast_int(v)
 
-                    if "shareholders" in record and record["shareholders"] is not None:
-                        final_shareholders = []
-                        for shareholder in record["shareholders"]:
-                            if "ticker" in shareholder:
-                                shareholder["symbol"] = shareholder.pop("ticker")
+                if "shareholders" not in record or record["shareholders"] is None:
+                    continue
+                final_shareholders = []
+                for shareholder in record["shareholders"]:
+                    if "ticker" in shareholder:
+                        shareholder["symbol"] = shareholder.pop("ticker")
 
+                    if "symbol" in shareholder and shareholder.get("symbol") is None:
+                        del shareholder["symbol"]
+
+                    if (
+                        "share_percentage" in shareholder
+                        and shareholder["share_percentage"] is not None
+                    ):
+                        share_percentage = shareholder.get("share_percentage")
+                        if share_percentage is not None:
+                            share_percentage_str = str(share_percentage)
                             if (
-                                "symbol" in shareholder
-                                and shareholder.get("symbol") is None
+                                "e" in share_percentage_str
+                                or "E" in share_percentage_str
                             ):
-                                del shareholder["symbol"]
+                                shareholder["share_percentage"] = (
+                                    f"{share_percentage:.8f}".rstrip("0")
+                                )
 
-                            if (
-                                "share_percentage" in shareholder
-                                and shareholder["share_percentage"] is not None
-                            ):
-                                share_percentage = shareholder.get("share_percentage")
-                                if share_percentage is not None:
-                                    share_percentage_str = str(share_percentage)
-                                    if (
-                                        "e" in share_percentage_str
-                                        or "E" in share_percentage_str
-                                    ):
-                                        shareholder["share_percentage"] = (
-                                            f"{share_percentage:.8f}".rstrip("0")
-                                        )
-
-                            final_shareholders.append(shareholder)
+                    final_shareholders.append(shareholder)
 
                 record["shareholders"] = final_shareholders
             return records

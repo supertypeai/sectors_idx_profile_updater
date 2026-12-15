@@ -13,7 +13,7 @@ import datetime
 import numpy as np
 import pandas as pd
 
-from mappings import clean_name, normalise_position, normalise_type
+from mappings import clean_name, normalise_position, normalise_type, has_shareholder_data
 from idx_fetch import idx_get
 
 load_dotenv()
@@ -174,11 +174,16 @@ def get_new_shareholders_data(symbol, supabase,
     
     if (data['ResultCount'] == 0):
       # Case: ResultCount == 0
-      return None, None, None
+      return None, None, None, False, False
     
     else:
       # Shareholders Data
       shareholders_data = data['PemegangSaham']
+      if not has_shareholder_data(shareholders_data):
+        # IDX has no breakdown for this issuer (single all-zero placeholder row);
+        # returning None keeps the stored shareholders untouched.
+        print(f"[NO SHAREHOLDER DATA] IDX returned no usable shareholders for {symbol}")
+        return None, None, None, False, False
       processed_shareholders = []
 
       company_name_choices = list(ticker_map_original.keys())
@@ -430,7 +435,7 @@ def get_shareholder_data(symbol_list: list, supabase,
          total_percentage_fixed += 1
 
       # Check for shareholders
-      if (shareholders_df is not None):
+      if (shareholders_df is not None) and (not shareholders_df.empty):
         shareholders_records = shareholders_df.to_dict(orient='records')
         final_shareholders_list = []
         for record in shareholders_records:

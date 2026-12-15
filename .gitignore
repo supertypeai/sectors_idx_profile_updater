@@ -8,3 +8,5 @@ venv
 alter.py
 .vscode
 backfill_positions.py
+backfill_shareholders_from_register.py
+backups/

@@ -4608,3 +4608,6 @@
 2026-12-15 04:31:21,588 - INFO: Starting idx_profile_updater with new symbols and deactivated symbols
 2026-12-15 04:31:29,190 - INFO: Upserting ['ANDA.JK'] rows to idx_company_profile table.
 2026-12-15 04:31:29,578 - INFO: idx_profile_updater finished
+2026-12-16 23:43:23,121 - INFO: Program started
+2026-12-16 23:43:24,960 - INFO: Starting idx_profile_updater with new symbols and deactivated symbols
+2026-12-16 23:43:29,239 - INFO: idx_profile_updater finished

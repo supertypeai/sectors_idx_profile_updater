@@ -4611,3 +4611,6 @@
 2026-12-16 23:43:23,121 - INFO: Program started
 2026-12-16 23:43:24,960 - INFO: Starting idx_profile_updater with new symbols and deactivated symbols
 2026-12-16 23:43:29,239 - INFO: idx_profile_updater finished
+2026-12-19 20:49:01,021 - INFO: Program started
+2026-12-19 20:49:03,521 - INFO: Starting idx_profile_updater with new symbols and deactivated symbols
+2026-12-19 20:49:06,969 - INFO: idx_profile_updater finished

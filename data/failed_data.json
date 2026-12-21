@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "ticker": "MARI",
+    "reason": "None value detected"
+  },
+  {
+    "ticker": "MBSS",
+    "reason": "None value detected"
+  },
+  {
+    "ticker": "MPOW",
+    "reason": "None value detected"
+  },
+  {
+    "ticker": "NELY",
+    "reason": "None value detected"
+  },
+  {
+    "ticker": "PGUN",
+    "reason": "None value detected"
+  }
+]

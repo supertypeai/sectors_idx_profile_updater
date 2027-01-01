@@ -1201,3 +1201,8 @@ Update process finished. Performed 1 updates.
 2026-12-31 23:19:56 [INFO] - Init Global Variable
 2026-12-31 23:19:56 [INFO] - Checking for delistings on date: 20261231
 2026-12-31 23:20:17 [INFO] - No delist data to process.
+2027-01-01 23:25:40 [INFO] - Init Global Variable
+2027-01-01 23:25:40 [INFO] - Checking for delistings on date: 20270101
+2027-01-01 23:26:41 [WARNING] - Retrying (Retry(total=1, connect=2, read=1, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='www.idx.co.id', port=443): Read timed out. (read timeout=60)")': /primary/ListingActivity/GetIssuedHistory?caType=DELIST&dateFrom=20270101&dateTo=20270101&start=0&length=999
+2027-01-01 23:27:43 [WARNING] - Retrying (Retry(total=0, connect=2, read=0, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='www.idx.co.id', port=443): Read timed out. (read timeout=60)")': /primary/ListingActivity/GetIssuedHistory?caType=DELIST&dateFrom=20270101&dateTo=20270101&start=0&length=999
+2027-01-01 23:28:41 [INFO] - No delist data to process.
